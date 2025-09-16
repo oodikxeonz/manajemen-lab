@@ -6,26 +6,22 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('products', function (Blueprint $table) {
+        Schema::create('barangs', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_produk');
-            $table->string('kategori');
+            $table->string('nama_barang');
             $table->integer('stok')->default(0);
+            $table->string('kategori')->nullable();
+            $table->string('status')->nullable();
+            $table->integer('lokasi')->nullable(); // untuk multi-lab
             $table->string('gambar')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('products');
+        Schema::dropIfExists('barangs');
     }
 };
